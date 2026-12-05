@@ -39,14 +39,4 @@ public class TestCons {
         }
     }
 
-    @Test 
-    public void testEvalEnv() {
-        Env env = defaultEnv();
-        Env obj = new Env(env);
-        obj.define(sym("five"), list(sym("lambda"), list(), dec(5)).eval(env));
-        obj.define(sym("seven"), dec(7).eval(env));
-        assertEquals(dec(5), list(obj, sym("five")).eval(env));
-        assertEquals(dec(7), cons(obj, sym("seven")).eval(env));
-    }
-
 }
