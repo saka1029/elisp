@@ -88,11 +88,11 @@ public class Env implements Expr {
 
     @Override
     public String toString() {
-        return map.entrySet().stream()
-            .limit(5)
-            .map(e -> e.toString())
-            .collect(Collectors.joining(", ", "{", "}"))
-            + (prev == null ? "" : " -> " + prev.toString());
-        // return map.toString();
+        // return map.entrySet().stream()
+        //     .limit(5)
+        //     .map(e -> e.toString())
+        //     .collect(Collectors.joining(", ", "{", "}"))
+        //     + (prev == null ? "" : " -> " + prev.toString());
+        return map.toString();
     }
 }
