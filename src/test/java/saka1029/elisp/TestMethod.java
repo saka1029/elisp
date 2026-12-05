@@ -17,7 +17,7 @@ public class TestMethod {
     @Test
     public void testConstructor() {
         Env env = defaultEnv();
-        env.define(sym("obj"), eval(env, "(constructor () (define v 3) (define (add x) (+ x v)))"));
+        env.define(sym("obj"), eval(env, "(constructor (define v 3) (define (add x) (+ x v)))"));
         assertEquals("{add=(closure (x) (+ x v)), v=3}", env.get(sym("obj")).toString());
         assertEquals(dec(3), eval(env, "(obj . v)"));
         assertEquals(dec(5), eval(env, "(obj add 2)"));
