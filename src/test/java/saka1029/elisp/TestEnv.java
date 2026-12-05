@@ -61,10 +61,10 @@ public class TestEnv {
         Env obj = new Env(env);
         obj.define(sym("five"), eval(env, "(lambda () 5)"));
         obj.define(sym("seven"), eval(env, "7"));
-        obj.define(sym("add"), eval(env, "(lambda (x) (+ x sevel))"));
+        obj.define(sym("add"), eval(env, "(lambda (x) (+ x seven))"));
         env.define(sym("object"), obj);
         assertEquals(dec(5), eval(env, "(object five)"));
         assertEquals(dec(7), eval(env, "(object . seven)"));
-        // assertEquals(dec(10), eval(env, "(object add 3)"));
+        assertEquals(dec(10), eval(env, "(object add 3)"));
     }
 }
