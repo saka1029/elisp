@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 
-public class Env {
+public class Env implements Expr {
     final Map<Symbol, Expr> map = new HashMap<>();
     final Map<Symbol, Help> help = new HashMap<>();
     final Env prev;
