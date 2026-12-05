@@ -14,6 +14,12 @@ public class TestMethod {
         assertEquals("(method (x) (+ x 1))", eval(env, "(method (x) (+ x 1))").toString());
     }
 
+    @Test
+    public void testConstructor() {
+        Env env = defaultEnv();
+        assertEquals("", eval(env, "(constructor () (define v 3))").toString());
+    }
+
     @Test 
     public void testEval() {
         Env env = defaultEnv();

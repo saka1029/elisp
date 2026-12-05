@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 public class Env implements Expr {
     final Map<Symbol, Expr> map = new HashMap<>();
@@ -87,7 +88,11 @@ public class Env implements Expr {
 
     @Override
     public String toString() {
-        // return map.toString() + (prev == null ? "" : " -> " + prev.toString());
-        return map.toString();
+        return map.entrySet().stream()
+            .limit(5)
+            .map(e -> e.toString())
+            .collect(Collectors.joining(", ", "{", "}"))
+            + (prev == null ? "" : " -> " + prev.toString());
+        // return map.toString();
     }
 }
