@@ -40,6 +40,11 @@ public class Env implements Expr {
         throw new DecLispException("Env.get(): symbol '%s' not found", key);
     }
 
+    @Override
+    public Expr eval(Env env) {
+        return this;
+    }
+
     public void out(Consumer<String> out) {
         for (Env env = this; env != null; env = prev)
             env.out = out;

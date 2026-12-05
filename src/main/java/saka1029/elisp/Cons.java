@@ -19,7 +19,7 @@ public record Cons(Expr car, Expr cdr) implements Expr {
     @Override
     public Expr eval(Env env) {
         Expr head = car.eval(env);
-            if (head instanceof Env obj)            // (Object Variable) or (Object Method Arg...)
+        if (head instanceof Env obj)            // (Object Variable) or (Object Method Arg...)
             return cdr.eval(obj);
         else if (head instanceof Applicable app)    // (Applicable Arg...)
             return app.apply(cdr, env);
