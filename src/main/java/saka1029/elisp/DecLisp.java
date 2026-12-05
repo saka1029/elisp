@@ -66,6 +66,9 @@ public class DecLisp {
         ENV.define(LAMBDA, (Applicable) (args, e) ->
             new Closure(car(args), cdr(args), e),
             VT.special, "(var...) body...", "varを引数としてbodyを実行する関数を定義する。");
+        ENV.define(sym("method"), (Applicable) (args, e) ->
+            new Method(car(args), cdr(args)),
+            VT.special, "(var...) body...", "varを引数としてbodyを実行する関数を定義する。");
         ENV.define(sym("if"), (Applicable) (args, e) -> {
             boolean p = bool(car(args).eval(e));
             if (p)
