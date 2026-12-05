@@ -54,17 +54,4 @@ public class TestEnv {
         env.println("output");
         assertEquals(List.of("output", "output" + System.lineSeparator()), out);
     }
-
-    @Test 
-    public void testEval() {
-        Env env = defaultEnv();
-        Env obj = new Env(env);
-        obj.define(sym("five"), eval(env, "(method () 5)"));
-        obj.define(sym("seven"), eval(env, "7"));
-        obj.define(sym("add"), eval(env, "(method (x) (+ x seven))"));
-        env.define(sym("object"), obj);
-        assertEquals(dec(5), eval(env, "(object five)"));
-        assertEquals(dec(7), eval(env, "(object . seven)"));
-        assertEquals(dec(10), eval(env, "(object add 3)"));
-    }
 }

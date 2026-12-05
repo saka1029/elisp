@@ -1,0 +1,30 @@
+package saka1029.elisp;
+
+import org.junit.Test;
+
+import static org.junit.Assert.assertEquals;
+import static saka1029.elisp.Common.*;
+import static saka1029.elisp.DecLisp.*;
+
+public class TestMethod {
+
+    @Test
+    public void testToString() {
+        Env env = defaultEnv();
+        assertEquals("(method (x) (+ x 1))", eval(env, "(method (x) (+ x 1))").toString());
+    }
+
+    @Test 
+    public void testEval() {
+        Env env = defaultEnv();
+        Env obj = new Env(env);
+        obj.define(sym("five"), eval(env, "(method () 5)"));
+        obj.define(sym("seven"), eval(env, "7"));
+        obj.define(sym("add"), eval(env, "(method (x) (+ x seven))"));
+        env.define(sym("object"), obj);
+        assertEquals(dec(5), eval(env, "(object five)"));
+        assertEquals(dec(7), eval(env, "(object . seven)"));
+        assertEquals(dec(10), eval(env, "(object add 3)"));
+    }
+
+}
