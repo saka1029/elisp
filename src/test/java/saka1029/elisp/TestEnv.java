@@ -2,7 +2,6 @@ package saka1029.elisp;
 
 import static org.junit.Assert.*;
 import static saka1029.elisp.Common.*;
-import static saka1029.elisp.DecLisp.*;
 
 import java.util.ArrayList;
 import java.util.List;
