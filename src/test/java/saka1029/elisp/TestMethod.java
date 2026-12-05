@@ -26,6 +26,7 @@ public class TestMethod {
         assertEquals(dec(7), eval(env, "(object . seven)"));
         assertEquals(dec(10), eval(env, "(object add 3)"));
         assertEquals(dec(10), eval(env, "(object + seven 3)"));         // 大域関数参照
+        assertEquals(dec(70), eval(env, "(object set seven 70)"));
     }
 
 }
