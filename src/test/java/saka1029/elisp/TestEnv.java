@@ -2,6 +2,7 @@ package saka1029.elisp;
 
 import static org.junit.Assert.*;
 import static saka1029.elisp.Common.*;
+import static saka1029.elisp.DecLisp.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -56,11 +57,12 @@ public class TestEnv {
 
     @Test 
     public void testEval() {
-        Env env = DecLisp.defaultEnv();
+        Env env = defaultEnv();
         Env obj = new Env(env);
         obj.define(sym("five"), list(sym("lambda"), list(), dec(5)).eval(env));
         obj.define(sym("seven"), dec(7).eval(env));
-        assertEquals(dec(5), list(obj, sym("five")).eval(env));
-        assertEquals(dec(7), cons(obj, sym("seven")).eval(env));
+        env.define(sym("object"), obj);
+        assertEquals(dec(5), eval(env, "(object five)"));
+        assertEquals(dec(7), eval(env, "(object . seven)"));
     }
 }
