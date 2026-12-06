@@ -69,11 +69,9 @@ public class DecLisp {
         ENV.define(sym("method"), (Applicable) (args, e) ->
             new Method(car(args), cdr(args)),
             VT.special, "(var...) body...", "varを引数としてbodyを実行するメソッドを定義する。");
-        ENV.define(sym("class"), (Applicable) (args, e) -> {
-            Env nenv = new Env(e);
-            progn(args, nenv);
-            return nenv;
-        }, VT.special, "", "新しいenvを返す。");
+        ENV.define(sym("class"), (Applicable) (args, e) -> 
+            new Clazz(args, e)
+        , VT.special, "", "新しいenvを返す。");
         ENV.define(sym("if"), (Applicable) (args, e) -> {
             boolean p = bool(car(args).eval(e));
             if (p)
