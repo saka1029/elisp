@@ -46,20 +46,6 @@ public class DecLisp {
 
     static final Env ENV = new Env();
 
-    public static Expr progn(Expr body, Env env) {
-        Expr r = Nil.NIL;
-        for (Expr c : body)
-            r = c.eval(env);
-        return r;
-    }
-
-    static String unlist(Expr e) {
-        return switch (e) {
-            case Symbol s -> ". " + s;
-            default -> e.toString().replaceAll("^\\(|\\)$", "");
-        };
-    }
-
     static {
         ENV.define(QUOTE, (Applicable) (args, e) -> car(args),
             VT.special, "値", "値を評価せずに返す。");
