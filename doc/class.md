@@ -71,13 +71,16 @@ public record Clazz(Expr parms, Expr body, Env env) implements Applicable {
 ```
 これにより、オブジェクトは以下のように定義することができる。
 ```
-(define Bank-account (class (balance)
+(define Bank-account (class (name balance)
     (define deposit (lambda (n) (set balance (+ balance n))))  ))
 (define my-account (Bank-account 0))
 (my-account . balance)    # 残高表示
 (my-account deposit 100)  # 100円預け入れ
 ```
-depositメソッドのは以下のように定義することもできる。
+`class`の後の`(name balance)`はインスタンス生成時に外部から初期化できるインスタンス名を表している。
+`(Bank-account 'sakamoto 0)`はインスタンス変数`balance`をゼロに初期化する。
+インスタンス変数を定義する。
+`deposit`メソッドは以下のように定義することもできる。
 ```
     (define (deposit n) (set balance (+ balance n)))
 ```
