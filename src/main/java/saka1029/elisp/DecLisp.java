@@ -67,8 +67,8 @@ public class DecLisp {
             new Closure(car(args), cdr(args), e),
             VT.special, "(var...) body...", "varを引数としてbodyを実行する関数を定義する。");
         ENV.define(sym("class"), (Applicable) (args, e) -> 
-            new Clazz(args, e)
-        , VT.special, "", "新しいenvを返す。");
+            new Clazz(car(args), cdr(args), e)
+        , VT.special, "", "クラスオブジェクトを返す。");
         ENV.define(sym("if"), (Applicable) (args, e) -> {
             boolean p = bool(car(args).eval(e));
             if (p)

@@ -12,10 +12,10 @@ public class TestClazz {
     public void testClazz() {
         Env env = defaultEnv();
         env.define(sym("my-class"), eval(env, """
-            (class
+            (class ()
                 (define v 3)
                 (define add (lambda (x) (+ x v))))"""));
-        env.define(sym("my-object"), eval(env, "(my-class)"));
+        env.define(sym("my-object"), eval(env, "(my-class ())"));
         assertEquals("{add=(closure (x) (+ x v)), v=3}", env.get(sym("my-object")).toString());
         assertEquals(dec(3), eval(env, "(my-object . v)"));
         assertEquals(dec(5), eval(env, "(my-object add 2)"));
@@ -25,10 +25,10 @@ public class TestClazz {
     public void testClazz2() {
         Env env = defaultEnv();
         eval(env, """
-            (define Bank-account (class
+            (define Bank-account (class (input)
                 (define balance 0)
                 (define deposit (lambda (a) (set balance (+ balance a))))))""");
-        eval(env, "(define my-account (Bank-account))");
+        eval(env, "(define my-account (Bank-account 8))");
         System.out.println("Bank-account=" + env.get(sym("Bank-account")));
         System.out.println("my-account=" + env.get(sym("my-account")));
         assertEquals(dec(0), eval(env, "(my-account . balance)"));
@@ -36,5 +36,7 @@ public class TestClazz {
         assertEquals(dec(10), eval(env, "(my-account . balance)"));
         assertEquals(dec(20), eval(env, "(my-account deposit 10)"));
         assertEquals(dec(20), eval(env, "(my-account . balance)"));
+        assertEquals(dec(8), eval(env, "(my-account . input)"));
+        assertEquals(dec(160), eval(env, "(* (my-account . input) (my-account . balance))"));
     }
 }
