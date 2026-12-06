@@ -23,6 +23,19 @@ public class TestClass {
         assertEquals(dec(5), eval(env, "(obj add 2)"));
     }
 
+    @Test
+    public void testClass2() {
+        Env env = defaultEnv();
+        eval(env, """
+            (define my-account (class
+                (define balance 0)
+                (define deposit (method (a) (set balance (+ balance a))))))""");
+        // eval(env, "(define my-account (bank-account)");
+        assertEquals(dec(0), eval(env, "(my-account . balance)"));
+        assertEquals(dec(10), eval(env, "(my-account deposit 10)"));
+        assertEquals(dec(10), eval(env, "(my-account . balance)"));
+    }
+
     @Test 
     public void testEval() {
         Env env = defaultEnv();
