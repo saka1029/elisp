@@ -76,10 +76,7 @@ public record Clazz(Expr body, Env env) implements Applicable {
 (bank-account . balance)    # 残高表示
 (bank-account deposit 100)  # 100円預け入れ
 ```
-depositメソッドの定義は以下のように記述することもできる。
+depositメソッドのは以下のように定義することもできる。
 ```
     (define (deposit n) (set balance (+ balance n)))
 ```
-
-
-## method式の導入
