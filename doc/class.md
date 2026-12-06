@@ -8,7 +8,7 @@ Envはそのオブジェクト固有のメソッドおよびインスタンス�
 ```
 public class Env implements Expr
 ```
-Envクラスはevalメソッドを実装する必要があるが、これは以下のように定義する。
+`Env`クラスは`eval`メソッドを実装する必要があるが、これは以下のように定義する。
 ```
 @Override
 public Expr eval(Env env) {
@@ -21,9 +21,9 @@ public Expr eval(Env env) {
 ```
 (ENV METHOD ARG...)
 ```
-1. ENVの環境においてMETHODを取り出す。
-1. METHODにARG...を適用する。
-これはConsクラスのevalメソッドとして実装する。
+1. `ENV`の環境において`METHOD`を取り出す。
+1. `METHOD`に`ARG...`を適用する。
+これは`Cons`クラスの`eval`メソッドとして実装する。
 ```
 @Override
 public Expr eval(Env env) {
@@ -42,25 +42,25 @@ public Expr eval(Env env) {
 ```
 (ENV . VARIABLE)
 ```
-点対を使うのは、上記の式のcdrがENVの環境で評価されるようにするためである。
+点対を使うのは、上記の式の`cdr`が`ENV`の環境で評価されるようにするためである。
 
 ## クラス定義
-クラス定義はメソッド定義やインスタンス変数定義を含むEnvを返すメソッドの定義によって行う。
+クラス定義はメソッド定義やインスタンス変数定義を含む`Env`を返すメソッドの定義によって行う。
 ```
 ENV.define(sym("clazz"), (Applicable) (args, e) -> 
         new Clazz(car(args), cdr(args), e)
     , VT.special, "", "クラスオブジェクトをを返す。");
 ```
-Clazzは以下のように定義する。
+`Clazz`は以下のように定義する。
 ```
 public record Clazz(Expr parms, Expr body, Env env) implements Applicable {
 
     @Override
     public Expr apply(Expr args, Env env) {
-        Env newEnv = new Env(env);
-        parms.pairlis(args.evlis(env), newEnv);
-        progn(body, newEnv);
-        return newEnv;
+        Env newEnv = new Env(env);              // 空のインスタンスオブジェクトを作成する。
+        parms.pairlis(args.evlis(env), newEnv); // 引数をインスタンス変数にバインドする。
+        progn(body, newEnv);                    // クラス本体の初期化を行う。
+        return newEnv;                          // インスタンスオブジェクトを返す。
     }
 
     @Override
