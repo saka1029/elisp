@@ -29,8 +29,10 @@ public class TestClazz {
                 (define balance 0)
                 (define deposit (lambda (a) (set balance (+ balance a))))))""");
         eval(env, "(define my-account (Bank-account 8))");
-        System.out.println("Bank-account=" + env.get(sym("Bank-account")));
-        System.out.println("my-account=" + env.get(sym("my-account")));
+        assertEquals("(class (define balance 0) (define deposit (lambda (a) (set balance (+ balance a)))))",
+            env.get(sym("Bank-account")).toString());
+        assertEquals("{input=8, balance=0, deposit=(closure (a) (set balance (+ balance a)))}",
+             env.get(sym("my-account")).toString());
         assertEquals(dec(0), eval(env, "(my-account . balance)"));
         assertEquals(dec(10), eval(env, "(my-account deposit 10)"));
         assertEquals(dec(10), eval(env, "(my-account . balance)"));
