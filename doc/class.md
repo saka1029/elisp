@@ -47,17 +47,18 @@ public Expr eval(Env env) {
 ## クラス定義
 クラス定義はメソッド定義やインスタンス変数定義を含むEnvを返すメソッドの定義によって行う。
 ```
-ENV.define(sym("class"), (Applicable) (args, e) -> 
-        new Clazz(args, e)
-    , VT.special, "", "新しいenvを返す。");
+ENV.define(sym("clazz"), (Applicable) (args, e) -> 
+        new Clazz(car(args), cdr(args), e)
+    , VT.special, "", "クラスオブジェクトをを返す。");
 ```
 Clazzは以下のように定義する。
 ```
-public record Clazz(Expr body, Env env) implements Applicable {
+public record Clazz(Expr parms, Expr body, Env env) implements Applicable {
 
     @Override
     public Expr apply(Expr args, Env env) {
         Env newEnv = new Env(env);
+        parms.pairlis(args.evlis(env), newEnv);
         progn(body, newEnv);
         return newEnv;
     }
@@ -70,11 +71,11 @@ public record Clazz(Expr body, Env env) implements Applicable {
 ```
 これにより、オブジェクトは以下のように定義することができる。
 ```
-(define bank-account (class
-    (define balance 0)
+(define Bank-account (class (balance)
     (define deposit (lambda (n) (set balance (+ balance n))))  ))
-(bank-account . balance)    # 残高表示
-(bank-account deposit 100)  # 100円預け入れ
+(define my-account (Bank-account 0))
+(my-account . balance)    # 残高表示
+(my-account deposit 100)  # 100円預け入れ
 ```
 depositメソッドのは以下のように定義することもできる。
 ```
